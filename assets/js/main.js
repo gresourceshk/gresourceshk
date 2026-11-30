@@ -299,6 +299,8 @@
 
 /* ===== 三語彈出訊息 Popup (貼到 assets/js/main.js 最底) ===== */
 (function () {
+    var POPUP_ENABLED = false;   // 準備好後改成 true
+  if (!POPUP_ENABLED) return;
   // 修改這裡的內容即可；改 POPUP_ID 會讓已關閉的用戶再次看到
   var POPUP_ID = "notice-2026-12";
   var MESSAGES = {
