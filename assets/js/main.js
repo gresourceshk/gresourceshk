@@ -322,7 +322,7 @@
   // 只在首頁顯示；想全站顯示就刪除下一行
   if (!/(^\/$|\/index\.html$|\/(zh|cn)\/?$)/.test(location.pathname)) return;
 
-  try { if (localStorage.getItem(POPUP_ID)) return; } catch (e) {}
+
 
   var lang = (document.documentElement.lang || "en").toLowerCase();
   var t = lang === "zh-cn" ? MESSAGES.cn : lang.indexOf("zh") === 0 ? MESSAGES.zh : MESSAGES.en;
@@ -347,8 +347,7 @@
 
   function close() {
     overlay.remove();
-    try { localStorage.setItem(POPUP_ID, "1"); } catch (e) {}
-  }
+      }
   overlay.querySelector("button").addEventListener("click", close);
   overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
