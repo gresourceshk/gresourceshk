@@ -285,3 +285,79 @@
 
   initStockQuote();
 })();
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== 三語彈出訊息 Popup (貼到 assets/js/main.js 最底) ===== */
+(function () {
+  // 修改這裡的內容即可；改 POPUP_ID 會讓已關閉的用戶再次看到
+  var POPUP_ID = "notice-2026-12";
+  var MESSAGES = {
+    en: {
+      title: "Important Notice",
+      body: "Please enter your announcement here.",
+      close: "Close"
+    },
+    zh: { // 繁體 (zh-HK)
+      title: "重要通告",
+      body: "請在此輸入公告內容。",
+      close: "關閉"
+    },
+    cn: { // 简体 (zh-CN)
+      title: "重要通告",
+      body: "请在此输入公告内容。",
+      close: "关闭"
+    }
+  };
+
+  // 只在首頁顯示；想全站顯示就刪除下一行
+  if (!/(^\/$|\/index\.html$|\/(zh|cn)\/?$)/.test(location.pathname)) return;
+
+  try { if (localStorage.getItem(POPUP_ID)) return; } catch (e) {}
+
+  var lang = (document.documentElement.lang || "en").toLowerCase();
+  var t = lang === "zh-cn" ? MESSAGES.cn : lang.indexOf("zh") === 0 ? MESSAGES.zh : MESSAGES.en;
+
+  var css = document.createElement("style");
+  css.textContent =
+    ".gr-popup-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}" +
+    ".gr-popup{background:#fff;max-width:480px;width:100%;border-radius:8px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-family:inherit}" +
+    ".gr-popup h2{margin:0 0 12px;font-size:20px}" +
+    ".gr-popup p{margin:0 0 20px;line-height:1.6}" +
+    ".gr-popup button{background:#1a3d6d;color:#fff;border:0;padding:10px 20px;border-radius:4px;cursor:pointer;font-size:15px}";
+  document.head.appendChild(css);
+
+  var overlay = document.createElement("div");
+  overlay.className = "gr-popup-overlay";
+  overlay.innerHTML =
+    '<div class="gr-popup" role="dialog" aria-modal="true">' +
+    "<h2></h2><p></p><button type=\"button\"></button></div>";
+  overlay.querySelector("h2").textContent = t.title;
+  overlay.querySelector("p").textContent = t.body;
+  overlay.querySelector("button").textContent = t.close;
+
+  function close() {
+    overlay.remove();
+    try { localStorage.setItem(POPUP_ID, "1"); } catch (e) {}
+  }
+  overlay.querySelector("button").addEventListener("click", close);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+
+  document.body.appendChild(overlay);
+})();
+
+
+
+
+
+
